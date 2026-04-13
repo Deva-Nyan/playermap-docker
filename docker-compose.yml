@@ -1,0 +1,12 @@
+version: "3.9"
+
+services:
+  playermap:
+    build: .
+    container_name: playermap
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    env_file: .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
